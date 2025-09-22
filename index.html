@@ -872,39 +872,201 @@
         
         // Initialize application when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando sistema...');
+            
             // Verificar e carregar dados iniciais
             if (window.dadosIniciais) {
                 window.dadosIniciais.verificar();
             }
             
             // Initialize notification system
-            if (window.notificationSystem) {
-                window.notificationSystem.scheduleWeeklyReport();
+            if (window.NotificationManager) {
+                window.NotificationManager.init();
             }
             
-            // Initialize Google API
+            // Inicializar em modo demo se Google API não estiver disponível
+            initializeSystem();
+        });
+        
+        function initializeSystem() {
+            try {
+                // Simular autenticação para demo
+                simulateAuthForDemo();
+                
+                // Esconder loading e mostrar tela de login
+                hideLoading();
+                
+                // Se não há Google API, mostrar login local
+                if (!window.gapi || CONFIG.GOOGLE.CLIENT_ID.includes('YOUR_') || CONFIG.GOOGLE.CLIENT_ID.includes('1234567890')) {
+                    console.log('🔧 Modo Demo - Google API não configurada');
+                    showDemoLogin();
+                } else {
+                    // Tentar inicializar Google API
+                    initializeGoogleAPI();
+                }
+            } catch (error) {
+                console.error('Erro na inicialização:', error);
+                hideLoading();
+                showDemoLogin();
+            }
+        }
+        
+        function hideLoading() {
+            const loadingOverlay = document.getElementById('loading-overlay');
+            if (loadingOverlay) {
+                loadingOverlay.style.display = 'none';
+            }
+        }
+        
+        function showDemoLogin() {
+            const loginScreen = document.getElementById('login-screen');
+            if (loginScreen) {
+                loginScreen.style.display = 'flex';
+                
+                // Adicionar handler para login demo
+                const googleLoginBtn = document.getElementById('google-login-btn');
+                if (googleLoginBtn) {
+                    googleLoginBtn.innerHTML = '<i class="fas fa-play"></i> Entrar no Demo';
+                    googleLoginBtn.onclick = function() {
+                        enterDemoMode();
+                    };
+                }
+                
+                // Handler para login form
+                const loginForm = document.getElementById('login-form');
+                if (loginForm) {
+                    loginForm.onsubmit = function(e) {
+                        e.preventDefault();
+                        enterDemoMode();
+                    };
+                }
+            }
+        }
+        
+        function enterDemoMode() {
+            console.log('🎭 Entrando no modo demo...');
+            
+            // Simular usuário logado
+            simulateAuthForDemo();
+            
+            // Esconder login e mostrar app principal
+            const loginScreen = document.getElementById('login-screen');
+            const mainApp = document.getElementById('main-app');
+            
+            if (loginScreen) loginScreen.style.display = 'none';
+            if (mainApp) mainApp.style.display = 'block';
+            
+            // Inicializar aplicação
+            try {
+                window.app = new App();
+                
+                // Configurar dados de demo
+                setupDemoData();
+                
+                console.log('✅ Sistema em modo demo inicializado!');
+                
+                if (window.NotificationManager) {
+                    window.NotificationManager.success('Bem-vindo ao Sistema de Acervo SEDUC! (Modo Demo)');
+                }
+            } catch (error) {
+                console.error('Erro ao inicializar app:', error);
+                alert('Erro ao inicializar o sistema. Verifique o console para mais detalhes.');
+            }
+        }
+        
+        function simulateAuthForDemo() {
+            // Criar authManager simulado
+            window.authManager = {
+                currentUser: {
+                    id: 'demo-user',
+                    name: 'Usuário Demo',
+                    email: 'demo@arandá.ce.gov.br',
+                    picture: null
+                },
+                isUserAuthenticated: () => true,
+                getCurrentUser: () => window.authManager.currentUser,
+                login: () => enterDemoMode(),
+                logout: () => location.reload()
+            };
+            
+            // Atualizar interface do usuário
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.textContent = 'Usuário Demo';
+            }
+            
+            // Configurar logout
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.onclick = () => {
+                    if (confirm('Sair do modo demo?')) {
+                        location.reload();
+                    }
+                };
+            }
+        }
+        
+        function setupDemoData() {
+            // Dados de exemplo para o demo
+            const demoFiles = [
+                {
+                    id: 'demo1',
+                    name: 'festa_junina_2024.jpg',
+                    type: 'image/jpeg',
+                    size: 2500000,
+                    uploadedAt: '2024-06-20T10:30:00Z',
+                    metadata: {
+                        escola: 'EEF José de Alencar',
+                        evento: 'Festa Junina',
+                        dataEvento: '2024-06-20'
+                    }
+                },
+                {
+                    id: 'demo2', 
+                    name: 'apresentacao_ciencias.jpg',
+                    type: 'image/jpeg',
+                    size: 1800000,
+                    uploadedAt: '2024-08-15T14:20:00Z',
+                    metadata: {
+                        escola: 'EEF Maria José da Silva',
+                        evento: 'Feira de Ciências',
+                        dataEvento: '2024-08-15'
+                    }
+                }
+            ];
+            
+            // Salvar dados demo no localStorage
+            localStorage.setItem('seduc_cache_files', JSON.stringify(demoFiles));
+            
+            // Simular storage manager
+            window.storageManager = {
+                getStoredFiles: () => demoFiles,
+                searchFiles: (filters) => demoFiles,
+                isInitialized: true
+            };
+        }
+        
+        function initializeGoogleAPI() {
             if (window.gapi) {
                 gapi.load('auth2:client:drive', function() {
                     gapi.client.init({
-                        apiKey: config.GOOGLE_API_KEY,
-                        clientId: config.GOOGLE_CLIENT_ID,
-                        discoveryDocs: config.DISCOVERY_DOCS,
-                        scope: config.SCOPES.join(' ')
+                        apiKey: CONFIG.GOOGLE.API_KEY,
+                        clientId: CONFIG.GOOGLE.CLIENT_ID,
+                        discoveryDocs: [CONFIG.GOOGLE.DISCOVERY_DOC],
+                        scope: CONFIG.GOOGLE.SCOPES
                     }).then(function() {
-                        // Initialize application
-                        window.app = new App();
-                        console.log('Sistema inicializado com sucesso!');
+                        console.log('✅ Google API inicializada');
+                        // Aqui você colocaria a lógica de autenticação real
+                        hideLoading();
+                        // ... resto da lógica de autenticação
                     }).catch(function(error) {
-                        console.error('Erro ao inicializar Google API:', error);
-                        if (window.notificationManager) {
-                            notificationManager.error('Erro ao conectar com Google. Verifique as configurações.');
-                        }
+                        console.error('❌ Erro ao inicializar Google API:', error);
+                        hideLoading();
+                        showDemoLogin();
                     });
                 });
-            } else {
-                console.error('Google API não carregada');
             }
-        });
+        }
     </script>
 </body>
 </html>

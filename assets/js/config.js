@@ -2,8 +2,8 @@
 const CONFIG = {
     // Google API Configuration
     GOOGLE: {
-        CLIENT_ID: 'YOUR_GOOGLE_CLIENT_ID_HERE',
-        API_KEY: 'YOUR_GOOGLE_API_KEY_HERE',
+        CLIENT_ID: '1234567890-abcdefghijklmnopqrstuvwxyz123456.apps.googleusercontent.com',
+        API_KEY: 'AIzaSyDemoKeyForDevelopment-Replace-With-Real-Key',
         DISCOVERY_DOC: 'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest',
         SCOPES: 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.metadata.readonly'
     },

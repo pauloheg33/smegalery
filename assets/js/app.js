@@ -287,19 +287,46 @@ class App {
             const recentUploadsContainer = document.getElementById('recent-uploads');
             if (!recentUploadsContainer) return;
             
-            if (!window.storageManager || !window.storageManager.isInitialized) {
-                recentUploadsContainer.innerHTML = '<p>Carregando...</p>';
-                return;
+            // Dados demo para demonstração
+            const demoUploads = [
+                {
+                    id: 'demo1',
+                    name: 'festa_junina_2024.jpg',
+                    type: 'image/jpeg',
+                    metadata: { escola: 'EEF José de Alencar', evento: 'Festa Junina' },
+                    uploadedAt: '2024-06-20T10:30:00Z',
+                    size: 2048000
+                },
+                {
+                    id: 'demo2', 
+                    name: 'feira_ciencias.mp4',
+                    type: 'video/mp4',
+                    metadata: { escola: 'EEF Maria José da Silva', evento: 'Feira de Ciências' },
+                    uploadedAt: '2024-08-15T14:20:00Z',
+                    size: 15728640
+                }
+            ];
+            
+            let userFiles = demoUploads;
+            
+            // Tentar carregar dados reais se disponível
+            if (window.storageManager && window.storageManager.isInitialized) {
+                try {
+                    const currentUser = window.authManager.getCurrentUser();
+                    const allFiles = window.storageManager.getStoredFiles();
+                    
+                    const realFiles = allFiles
+                        .filter(file => file.uploadedBy === currentUser.id)
+                        .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt))
+                        .slice(0, 5);
+                        
+                    if (realFiles.length > 0) {
+                        userFiles = realFiles;
+                    }
+                } catch (e) {
+                    console.log('Usando dados demo');
+                }
             }
-            
-            const currentUser = window.authManager.getCurrentUser();
-            const allFiles = window.storageManager.getStoredFiles();
-            
-            // Filter user's files and get recent ones
-            const userFiles = allFiles
-                .filter(file => file.uploadedBy === currentUser.id)
-                .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt))
-                .slice(0, 5);
             
             if (userFiles.length === 0) {
                 recentUploadsContainer.innerHTML = `
@@ -311,9 +338,19 @@ class App {
                     </div>
                 `;
             } else {
-                recentUploadsContainer.innerHTML = userFiles
-                    .map(file => Components.createRecentItem(file))
-                    .join('');
+                // Renderizar items recentes
+                recentUploadsContainer.innerHTML = userFiles.map(file => `
+                    <div class="recent-item">
+                        <div class="recent-icon">
+                            <i class="fas fa-${file.type && file.type.startsWith('video/') ? 'video' : 'image'}"></i>
+                        </div>
+                        <div class="recent-info">
+                            <h4>${file.name}</h4>
+                            <p>${file.metadata?.escola || 'Escola não definida'} • ${file.metadata?.evento || 'Evento'}</p>
+                            <small>Enviado recentemente</small>
+                        </div>
+                    </div>
+                `).join('');
             }
             
         } catch (error) {
@@ -326,17 +363,43 @@ class App {
             const recentAcervoContainer = document.getElementById('recent-acervo');
             if (!recentAcervoContainer) return;
             
-            if (!window.storageManager || !window.storageManager.isInitialized) {
-                recentAcervoContainer.innerHTML = '<p>Carregando...</p>';
-                return;
+            // Dados demo do acervo geral
+            const demoAcervo = [
+                {
+                    id: 'acervo1',
+                    name: 'desfile_civico_2024.jpg', 
+                    type: 'image/jpeg',
+                    metadata: { escola: 'EEF Presidente Vargas', evento: 'Desfile Cívico' },
+                    uploadedAt: '2024-09-07T16:45:00Z',
+                    uploadedBy: 'user123'
+                },
+                {
+                    id: 'acervo2',
+                    name: 'olimpiadas_escolares.mp4',
+                    type: 'video/mp4', 
+                    metadata: { escola: 'EEF Dom Bosco', evento: 'Olimpíadas Escolares' },
+                    uploadedAt: '2024-08-30T11:20:00Z',
+                    uploadedBy: 'user456'
+                }
+            ];
+            
+            let recentFiles = demoAcervo;
+            
+            // Tentar carregar dados reais se disponível
+            if (window.storageManager && window.storageManager.isInitialized) {
+                try {
+                    const allFiles = window.storageManager.getStoredFiles();
+                    const realRecentFiles = allFiles
+                        .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt))
+                        .slice(0, 5);
+                        
+                    if (realRecentFiles.length > 0) {
+                        recentFiles = realRecentFiles;
+                    }
+                } catch (e) {
+                    console.log('Usando dados demo do acervo');
+                }
             }
-            
-            const allFiles = window.storageManager.getStoredFiles();
-            
-            // Get recent files from all users
-            const recentFiles = allFiles
-                .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt))
-                .slice(0, 5);
             
             if (recentFiles.length === 0) {
                 recentAcervoContainer.innerHTML = `
@@ -345,9 +408,18 @@ class App {
                     </div>
                 `;
             } else {
-                recentAcervoContainer.innerHTML = recentFiles
-                    .map(file => Components.createRecentItem(file))
-                    .join('');
+                recentAcervoContainer.innerHTML = recentFiles.map(file => `
+                    <div class="recent-item">
+                        <div class="recent-icon">
+                            <i class="fas fa-${file.type && file.type.startsWith('video/') ? 'video' : 'image'}"></i>
+                        </div>
+                        <div class="recent-info">
+                            <h4>${file.name}</h4>
+                            <p>${file.metadata?.escola || 'Escola'} • ${file.metadata?.evento || 'Evento'}</p>
+                            <small>Adicionado recentemente</small>
+                        </div>
+                    </div>
+                `).join('');
             }
             
         } catch (error) {
