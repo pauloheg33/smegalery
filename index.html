@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Sistema de gerenciamento do acervo fotográfico da Secretaria de Educação de Ararendá/CE">
+    <meta name="keywords" content="educação, fotos, acervo, SEDUC, Ararendá, Ceará">
+    <meta name="author" content="SEDUC Ararendá/CE">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3182ce">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SEDUC Acervo">
+    <meta name="msapplication-TileColor" content="#3182ce">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+    
+    <title>Acervo Fotográfico - SEDUC Ararendá-CE</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-camera"></i>
+                <h1>Acervo Fotográfico</h1>
+                <p>SEDUC Ararendá-CE</p>
+            </div>
+            <div class="login-form">
+                <h2>Acesso Restrito</h2>
+                <p>Somente para Servidores Técnicos autenticados</p>
+                <button id="google-login-btn" class="google-login-btn">
+                    <i class="fab fa-google"></i>
+                    Entrar com Google
+                </button>
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="E-mail institucional" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Senha" required>
+                    </div>
+                    <button type="submit" class="login-btn">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-small">
+                    <i class="fas fa-camera"></i>
+                    <span>Acervo SEDUC</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#inicio" class="nav-item active" data-page="inicio">
+                        <i class="fas fa-home"></i>
+                        <span>Início</span>
+                    </a>
+                    <a href="#upload" class="nav-item" data-page="upload">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload</span>
+                    </a>
+                    <a href="#acervo" class="nav-item" data-page="acervo">
+                        <i class="fas fa-images"></i>
+                        <span>Acervo</span>
+                    </a>
+                    <a href="#eventos" class="nav-item" data-page="eventos">
+                        <i class="fas fa-calendar"></i>
+                        <span>Eventos</span>
+                    </a>
+                    <a href="#escolas" class="nav-item" data-page="escolas">
+                        <i class="fas fa-school"></i>
+                        <span>Escolas</span>
+                    </a>
+                    <a href="#downloads" class="nav-item" data-page="downloads">
+                        <i class="fas fa-download"></i>
+                        <span>Downloads</span>
+                    </a>
+                    <a href="#relatorios" class="nav-item" data-page="relatorios">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-info" id="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="user-name">Usuário</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="#configuracoes" data-page="configuracoes">
+                            <i class="fas fa-cog"></i>
+                            Configurações
+                        </a>
+                        <a href="#politicas" data-page="politicas">
+                            <i class="fas fa-shield-alt"></i>
+                            Políticas
+                        </a>
+                        <div class="divider"></div>
+                        <a href="#" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Início Page -->
+            <div id="page-inicio" class="page active">
+                <div class="page-header">
+                    <h1>Bem-vindo ao Acervo Fotográfico</h1>
+                    <p>Sistema interno para gestão do arquivo fotográfico da SEDUC Ararendá-CE</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="quick-actions">
+                        <h2>Ações Rápidas</h2>
+                        <div class="action-cards">
+                            <div class="action-card" data-action="upload">
+                                <i class="fas fa-upload"></i>
+                                <h3>Novo Upload</h3>
+                                <p>Enviar novas fotos e vídeos</p>
+                            </div>
+                            <div class="action-card" data-action="acervo">
+                                <i class="fas fa-images"></i>
+                                <h3>Ver Acervo</h3>
+                                <p>Explorar todo o arquivo</p>
+                            </div>
+                            <div class="action-card" data-action="criar-evento">
+                                <i class="fas fa-calendar-plus"></i>
+                                <h3>Novo Evento</h3>
+                                <p>Cadastrar um evento</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h2>Meus Envios Recentes</h2>
+                        <div id="recent-uploads" class="recent-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="acervo-activity">
+                        <h2>Atividade Recente do Acervo</h2>
+                        <div id="recent-acervo" class="recent-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="stats-overview">
+                        <h2>Estatísticas</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-images"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="total-files">0</span>
+                                    <span class="stat-label">Total de Arquivos</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-calendar"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="total-events">0</span>
+                                    <span class="stat-label">Eventos</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-school"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="total-schools">0</span>
+                                    <span class="stat-label">Escolas</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-cloud"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="storage-used">0GB</span>
+                                    <span class="stat-label">Armazenamento</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Page -->
+            <div id="page-upload" class="page">
+                <div class="page-header">
+                    <h1>Upload de Arquivos</h1>
+                    <p>Envie fotos e vídeos para o acervo</p>
+                </div>
+                
+                <div class="upload-wizard">
+                    <div class="wizard-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Arquivos</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Metadados</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: File Selection -->
+                    <div class="wizard-content" id="upload-step-1">
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Arraste e solte os arquivos aqui</h3>
+                                <p>ou clique para selecionar</p>
+                                <input type="file" id="file-input" multiple accept="image/*,video/*">
+                                <div class="file-info">
+                                    <small>Fotos: JPG, PNG, HEIC (até 20MB) | Vídeos: MP4 (até 2GB)</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="file-list" id="file-list" style="display: none;">
+                            <h3>Arquivos Selecionados</h3>
+                            <div id="selected-files"></div>
+                            <div class="step-actions">
+                                <button class="btn btn-secondary" id="clear-files">Limpar</button>
+                                <button class="btn btn-primary" id="next-step" disabled>Próximo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Metadata -->
+                    <div class="wizard-content" id="upload-step-2" style="display: none;">
+                        <form id="metadata-form" class="metadata-form">
+                            <div class="form-section">
+                                <h3>Informações Básicas</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="escola">Escola *</label>
+                                        <select id="escola" name="escola" required>
+                                            <option value="">Selecione uma escola</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="evento">Evento *</label>
+                                        <div class="event-input">
+                                            <select id="evento" name="evento" required>
+                                                <option value="">Selecione um evento</option>
+                                            </select>
+                                            <button type="button" class="btn-small" id="new-event-btn">Novo</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="data-evento">Data do Evento *</label>
+                                        <input type="date" id="data-evento" name="data-evento" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Classificação</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="serie">Ano/Série</label>
+                                        <select id="serie" name="serie">
+                                            <option value="">Selecione</option>
+                                            <option value="2">2º ano</option>
+                                            <option value="3">3º ano</option>
+                                            <option value="4">4º ano</option>
+                                            <option value="5">5º ano</option>
+                                            <option value="6">6º ano</option>
+                                            <option value="7">7º ano</option>
+                                            <option value="8">8º ano</option>
+                                            <option value="9">9º ano</option>
+                                            <option value="EJA">EJA</option>
+                                            <option value="formacao">Formação Continuada</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="turma">Turma</label>
+                                        <input type="text" id="turma" name="turma" placeholder="Ex: 9º A">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="componente">Componente</label>
+                                        <select id="componente" name="componente">
+                                            <option value="">Selecione</option>
+                                            <option value="LP">Língua Portuguesa</option>
+                                            <option value="Matematica">Matemática</option>
+                                            <option value="Ciencias">Ciências</option>
+                                            <option value="Historia">História</option>
+                                            <option value="Geografia">Geografia</option>
+                                            <option value="Ingles">Inglês</option>
+                                            <option value="Arte">Arte</option>
+                                            <option value="Ed_Fisica">Educação Física</option>
+                                            <option value="Filosofia">Filosofia</option>
+                                            <option value="Sociologia">Sociologia</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Atividade</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="tipo-atividade">Tipo de Atividade</label>
+                                        <select id="tipo-atividade" name="tipo-atividade">
+                                            <option value="">Selecione</option>
+                                            <option value="formacao">Formação</option>
+                                            <option value="aula">Aula</option>
+                                            <option value="culminancia">Culminância</option>
+                                            <option value="olimpiadas">Olimpíadas</option>
+                                            <option value="avaliacao">Avaliação</option>
+                                            <option value="reuniao">Reunião</option>
+                                            <option value="evento-especial">Evento Especial</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="programa">Programa/Projeto</label>
+                                        <select id="programa" name="programa">
+                                            <option value="">Selecione</option>
+                                            <option value="PROEA">PROEA</option>
+                                            <option value="Avalie-CE">Avalie-CE</option>
+                                            <option value="SPAECE">SPAECE</option>
+                                            <option value="CNCA">CNCA</option>
+                                            <option value="PAIC">PAIC</option>
+                                            <option value="MAIS-PAIC">MAIS PAIC</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Informações Adicionais</h3>
+                                <div class="form-group">
+                                    <label for="descricao">Descrição</label>
+                                    <textarea id="descricao" name="descricao" maxlength="500" placeholder="Descreva brevemente o conteúdo dos arquivos"></textarea>
+                                    <small>Máximo 500 caracteres</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tags">Tags</label>
+                                    <input type="text" id="tags" name="tags" placeholder="Digite tags separadas por vírgula">
+                                    <small>Exemplo: festa junina, apresentação, alunos</small>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>LGPD</h3>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="tem-pessoas" name="tem-pessoas">
+                                        <span class="checkmark"></span>
+                                        Os arquivos contêm pessoas identificáveis
+                                    </label>
+                                </div>
+                                <div class="form-group" id="consentimento-group" style="display: none;">
+                                    <label for="anexos-consentimento">Anexos de Consentimento (PDF/JPG)</label>
+                                    <input type="file" id="anexos-consentimento" name="anexos-consentimento" multiple accept=".pdf,.jpg,.jpeg,.png">
+                                    <small>Termos de consentimento coletivo ou por turma</small>
+                                </div>
+                            </div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-secondary" id="prev-step">Voltar</button>
+                                <button type="submit" class="btn btn-primary" id="submit-upload">Enviar Arquivos</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Upload Progress -->
+                    <div class="upload-progress" id="upload-progress" style="display: none;">
+                        <h3>Enviando Arquivos...</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text">0% - Preparando envio...</p>
+                        <div class="file-progress" id="file-progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acervo Page -->
+            <div id="page-acervo" class="page">
+                <div class="page-header">
+                    <h1>Acervo Fotográfico</h1>
+                    <p>Explore todo o arquivo fotográfico da SEDUC</p>
+                </div>
+                
+                <div class="acervo-controls">
+                    <div class="search-filters">
+                        <div class="search-bar">
+                            <input type="text" id="acervo-search" placeholder="Buscar por título, descrição ou tags...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        
+                        <div class="view-controls">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="my-files-toggle">
+                                <span>Apenas meus arquivos</span>
+                            </label>
+                            
+                            <select id="view-toggle">
+                                <option value="grid">Grade</option>
+                                <option value="list">Lista</option>
+                            </select>
+                            
+                            <button class="btn btn-secondary" onclick="acervoManager.exportData('csv')">
+                                <i class="fas fa-download"></i> Exportar CSV
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="advanced-filters-toggle">
+                        <button class="btn btn-outline" onclick="toggleAdvancedFilters()">
+                            <i class="fas fa-sliders-h"></i> Filtros Avançados
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="advanced-filters-panel" class="advanced-filters-panel" style="display: none;">
+                    <form id="filter-form">
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label>Escola</label>
+                                <select name="escola" id="filter-escola">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Evento</label>
+                                <select name="evento" id="filter-evento">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Tipo</label>
+                                <select name="tipo" id="filter-tipo">
+                                    <option value="">Todos</option>
+                                    <option value="image/">Fotos</option>
+                                    <option value="video/">Vídeos</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Data Início</label>
+                                <input type="date" name="dataInicio">
+                            </div>
+                            <div class="filter-group">
+                                <label>Data Fim</label>
+                                <input type="date" name="dataFim">
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <button type="button" class="btn btn-primary" onclick="acervoManager.applyFilters()">Aplicar</button>
+                            <button type="button" class="btn btn-secondary" onclick="acervoManager.clearFilters()">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="active-filters" class="active-filters" style="display: none;"></div>
+                
+                <div class="acervo-stats">
+                    <span id="total-files-count">0</span> arquivos encontrados
+                    (<span id="photos-count">0</span> fotos, <span id="videos-count">0</span> vídeos)
+                </div>
+                
+                <div class="selection-controls" id="selection-controls" style="display: none;">
+                    <div class="selection-info">
+                        <button class="btn btn-sm" id="select-all">Selecionar Todos</button>
+                        <span id="selection-info"></span>
+                    </div>
+                    <div class="batch-actions" id="batch-actions" style="display: none;">
+                        <button class="btn btn-primary" id="batch-download">
+                            <i class="fas fa-download"></i> Baixar Selecionados
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="acervo-grid" class="acervo-grid grid">
+                    <!-- Files will be loaded here -->
+                </div>
+                
+                <div id="acervo-pagination" class="pagination-container">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Eventos Page -->
+            <div id="page-eventos" class="page">
+                <div class="page-header">
+                    <h1>Eventos</h1>
+                    <p>Gerencie eventos e visualize o acervo por evento</p>
+                    <button class="btn btn-primary" id="new-event-btn">
+                        <i class="fas fa-plus"></i> Novo Evento
+                    </button>
+                </div>
+                
+                <div class="eventos-controls">
+                    <div class="view-controls">
+                        <button class="btn view-btn active" data-view="calendar">
+                            <i class="fas fa-calendar-alt"></i> Calendário
+                        </button>
+                        <button class="btn view-btn" data-view="list">
+                            <i class="fas fa-list"></i> Lista
+                        </button>
+                    </div>
+                    
+                    <div class="events-stats">
+                        <span>Total: <strong id="events-total">0</strong></span>
+                        <span>Este mês: <strong id="events-this-month">0</strong></span>
+                        <span>Próximos: <strong id="events-upcoming">0</strong></span>
+                    </div>
+                </div>
+                
+                <!-- Calendar View -->
+                <div id="calendar-view" class="calendar-view">
+                    <div class="calendar-header">
+                        <button class="btn btn-sm" id="prev-month">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="current-month-year">Janeiro 2024</h3>
+                        <button class="btn btn-sm" id="next-month">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="calendar-container">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+                
+                <!-- List View -->
+                <div id="list-view" class="list-view" style="display: none;">
+                    <div id="events-list-container">
+                        <!-- Events list will be generated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Escolas Page -->
+            <div id="page-escolas" class="page">
+                <div class="page-header">
+                    <h1>Escolas</h1>
+                    <p>Acervo organizado por escola</p>
+                </div>
+                
+                <div id="escolas-grid" class="escolas-grid">
+                    <!-- Schools will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Downloads Page -->
+            <div id="page-downloads" class="page">
+                <div class="page-header">
+                    <h1>Downloads</h1>
+                    <p>Gere e baixe pacotes ZIP de arquivos</p>
+                </div>
+                
+                <div class="download-generator">
+                    <div class="generator-card">
+                        <h3>Gerar Pacote de Download</h3>
+                        <form id="download-generator-form">
+                            <div class="form-group">
+                                <label>Tipo de Pacote</label>
+                                <select name="packageType" required>
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="event">Por Evento</option>
+                                    <option value="school">Por Escola</option>
+                                    <option value="date">Por Período</option>
+                                    <option value="custom">Filtro Personalizado</option>
+                                </select>
+                            </div>
+                            
+                            <div class="package-options" id="package-options">
+                                <!-- Dynamic options based on package type -->
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="includeMetadata" checked>
+                                    <span class="checkmark"></span>
+                                    Incluir planilha de metadados (CSV)
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="structureFolders" checked>
+                                    <span class="checkmark"></span>
+                                    Estruturar por pastas (Escola/Evento)
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Gerar Pacote
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="downloads-history">
+                    <h3>Histórico de Downloads</h3>
+                    <div id="downloads-list">
+                        <!-- Downloads history will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Relatórios Page -->
+            <div id="page-relatorios" class="page">
+                <div class="page-header">
+                    <h1>Relatórios</h1>
+                    <p>Estatísticas e análises do acervo</p>
+                    <button class="btn btn-secondary" onclick="app.exportCurrentPageData()">
+                        <i class="fas fa-file-excel"></i> Exportar Relatórios
+                    </button>
+                </div>
+                
+                <div class="reports-grid">
+                    <div class="report-section">
+                        <h3>Arquivos por Escola</h3>
+                        <div id="school-report" class="report-content">
+                            <!-- School report will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="report-section">
+                        <h3>Top 10 Eventos</h3>
+                        <div id="event-report" class="report-content">
+                            <!-- Event report will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="report-section">
+                        <h3>Atividade por Usuário</h3>
+                        <div id="user-report" class="report-content">
+                            <!-- User report will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="report-section">
+                        <h3>Uso de Armazenamento</h3>
+                        <div id="storage-report" class="report-content">
+                            <!-- Storage report will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Configurações Page -->
+            <div id="page-configuracoes" class="page">
+                <div class="page-header">
+                    <h1>Configurações</h1>
+                    <p>Configurações do sistema e gerenciamento de usuários</p>
+                </div>
+                
+                <div class="settings-sections">
+                    <div class="setting-section">
+                        <h3>Informações do Usuário</h3>
+                        <div class="user-info-card">
+                            <div class="user-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="user-details">
+                                <h4 id="settings-user-name">Nome do Usuário</h4>
+                                <p id="settings-user-email">email@exemplo.com</p>
+                                <p id="settings-user-role">Servidor Técnico</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h3>Preferências</h3>
+                        <form id="preferences-form">
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="notifications-enabled" checked>
+                                    <span class="checkmark"></span>
+                                    Receber notificações
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Itens por página</label>
+                                <select id="items-per-page">
+                                    <option value="12">12</option>
+                                    <option value="24" selected>24</option>
+                                    <option value="48">48</option>
+                                    <option value="96">96</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+                        </form>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h3>Gerenciar Dados</h3>
+                        <div class="data-actions">
+                            <button class="btn btn-secondary" onclick="exportUserData()">
+                                <i class="fas fa-download"></i> Exportar Meus Dados
+                            </button>
+                            <button class="btn btn-warning" onclick="clearCache()">
+                                <i class="fas fa-broom"></i> Limpar Cache Local
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h3>Sobre o Sistema</h3>
+                        <div class="system-info">
+                            <p><strong>Versão:</strong> 1.0.0</p>
+                            <p><strong>Último Update:</strong> Dezembro 2024</p>
+                            <p><strong>Suporte:</strong> suporte@seduc.ce.gov.br</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Políticas Page -->
+            <div id="page-politicas" class="page">
+                <div class="page-header">
+                    <h1>Políticas e Orientações</h1>
+                    <p>Termos de uso e orientações LGPD</p>
+                </div>
+                
+                <div class="policies-content">
+                    <section class="policy-section">
+                        <h2>Termo de Uso Institucional</h2>
+                        <div class="policy-content">
+                            <h3>1. Finalidade do Sistema</h3>
+                            <p>O sistema Acervo Fotográfico da SEDUC Ararendá-CE destina-se exclusivamente ao uso institucional para armazenamento, organização e compartilhamento interno de registros fotográficos e audiovisuais das atividades educacionais.</p>
+                            
+                            <h3>2. Usuários Autorizados</h3>
+                            <p>O acesso é restrito aos Servidores Técnicos devidamente autorizados pela Secretaria de Educação, mediante login com credenciais institucionais.</p>
+                            
+                            <h3>3. Responsabilidades dos Usuários</h3>
+                            <ul>
+                                <li>Utilizar o sistema apenas para fins educacionais e institucionais</li>
+                                <li>Respeitar os direitos de imagem e privacidade</li>
+                                <li>Inserir metadados corretos e completos</li>
+                                <li>Não compartilhar credenciais de acesso</li>
+                                <li>Reportar problemas técnicos ou de segurança</li>
+                            </ul>
+                            
+                            <h3>4. Conteúdo Permitido</h3>
+                            <ul>
+                                <li>Fotos e vídeos de atividades educacionais</li>
+                                <li>Registros de eventos escolares</li>
+                                <li>Documentação de projetos pedagógicos</li>
+                                <li>Material de formação continuada</li>
+                            </ul>
+                            
+                            <h3>5. Restrições</h3>
+                            <ul>
+                                <li>Não é permitido o upload de conteúdo pessoal</li>
+                                <li>Proibido compartilhar conteúdo externamente sem autorização</li>
+                                <li>Não é permitido modificar ou excluir arquivos de outros usuários</li>
+                            </ul>
+                        </div>
+                    </section>
+                    
+                    <section class="policy-section">
+                        <h2>Orientações LGPD</h2>
+                        <div class="policy-content">
+                            <h3>Tratamento de Dados Pessoais</h3>
+                            <p>Este sistema pode processar dados pessoais (imagens de pessoas identificáveis) de acordo com a Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018).</p>
+                            
+                            <h3>Base Legal</h3>
+                            <p>O tratamento de dados pessoais neste sistema baseia-se no exercício regular de direitos da Administração Pública (Art. 7º, III da LGPD) para fins educacionais e de registro institucional.</p>
+                            
+                            <h3>Direitos dos Titulares</h3>
+                            <p>Os titulares dos dados (pessoas fotografadas/filmadas) possuem os seguintes direitos:</p>
+                            <ul>
+                                <li>Confirmação da existência de tratamento</li>
+                                <li>Acesso aos dados</li>
+                                <li>Correção de dados incompletos, inexatos ou desatualizados</li>
+                                <li>Eliminação dos dados desnecessários ou excessivos</li>
+                                <li>Informações sobre compartilhamento</li>
+                            </ul>
+                            
+                            <h3>Procedimentos para Exercer Direitos</h3>
+                            <p>Para exercer seus direitos, entre em contato:</p>
+                            <ul>
+                                <li><strong>E-mail:</strong> lgpd@seduc.aranda.ce.gov.br</li>
+                                <li><strong>Telefone:</strong> (85) 0000-0000</li>
+                                <li><strong>Endereço:</strong> Secretaria de Educação - Ararendá/CE</li>
+                            </ul>
+                            
+                            <h3>Medidas de Segurança</h3>
+                            <ul>
+                                <li>Acesso restrito por autenticação</li>
+                                <li>Controle de permissões por usuário</li>
+                                <li>Logs de auditoria</li>
+                                <li>Backup periódico dos dados</li>
+                                <li>Criptografia em trânsito</li>
+                            </ul>
+                            
+                            <h3>Retenção de Dados</h3>
+                            <p>Os dados serão mantidos pelo período necessário para cumprimento das finalidades educacionais, respeitando prazos legais e regulamentares aplicáveis.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="modal" class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+    <script src="assets/js/config.js"></script>
+    <script src="js/dados-iniciais.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/cache.js"></script>
+    <script src="assets/js/mobile.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/upload.js"></script>
+    <script src="assets/js/acervo.js"></script>
+    <script src="assets/js/eventos.js"></script>
+    <script src="assets/js/app.js"></script>
+    
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => console.log('SW registered:', registration))
+                .catch(error => console.log('SW registration failed:', error));
+        }
+        
+        // Initialize application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar e carregar dados iniciais
+            if (window.dadosIniciais) {
+                window.dadosIniciais.verificar();
+            }
+            
+            // Initialize notification system
+            if (window.notificationSystem) {
+                window.notificationSystem.scheduleWeeklyReport();
+            }
+            
+            // Initialize Google API
+            if (window.gapi) {
+                gapi.load('auth2:client:drive', function() {
+                    gapi.client.init({
+                        apiKey: config.GOOGLE_API_KEY,
+                        clientId: config.GOOGLE_CLIENT_ID,
+                        discoveryDocs: config.DISCOVERY_DOCS,
+                        scope: config.SCOPES.join(' ')
+                    }).then(function() {
+                        // Initialize application
+                        window.app = new App();
+                        console.log('Sistema inicializado com sucesso!');
+                    }).catch(function(error) {
+                        console.error('Erro ao inicializar Google API:', error);
+                        if (window.notificationManager) {
+                            notificationManager.error('Erro ao conectar com Google. Verifique as configurações.');
+                        }
+                    });
+                });
+            } else {
+                console.error('Google API não carregada');
+            }
+        });
+    </script>
+</body>
+</html>

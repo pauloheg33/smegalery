@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Sistema Acervo SEDUC</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .demo-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-header h1 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .demo-header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .demo-steps {
+            margin: 2rem 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #3182ce;
+        }
+        
+        .step-number {
+            background: #3182ce;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-content p {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-content code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            color: #d53f8c;
+        }
+        
+        .demo-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: #3182ce;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2c5282;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .warning i {
+            margin-right: 0.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #3182ce;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .demo-actions {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin: 0 0 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-page">
+        <div class="demo-container">
+            <div class="demo-header">
+                <h1><i class="fas fa-camera"></i> Sistema de Acervo Fotográfico</h1>
+                <p>SEDUC Ararendá/CE - Demonstração e Configuração</p>
+            </div>
+            
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Importante:</strong> Este sistema requer configuração das credenciais do Google API antes de funcionar. 
+                Siga os passos abaixo para configurar adequadamente.
+            </div>
+            
+            <div class="demo-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Configurar Google Cloud Console</h3>
+                        <p>Acesse o <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a> e:</p>
+                        <ul>
+                            <li>Crie um novo projeto</li>
+                            <li>Ative as APIs: Drive API e Google+ API</li>
+                            <li>Configure OAuth 2.0 com domínio <code>@aranda.ce.gov.br</code></li>
+                            <li>Anote o Client ID e API Key</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Editar Configurações</h3>
+                        <p>Abra o arquivo <code>js/config.js</code> e substitua:</p>
+                        <ul>
+                            <li><code>GOOGLE_CLIENT_ID</code> pelo seu Client ID</li>
+                            <li><code>GOOGLE_API_KEY</code> pela sua API Key</li>
+                            <li>Configure o domínio autorizado</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Deploy no GitHub Pages</h3>
+                        <p>Faça upload dos arquivos para um repositório GitHub e:</p>
+                        <ul>
+                            <li>Ative o GitHub Pages nas configurações</li>
+                            <li>Configure o domínio personalizado (opcional)</li>
+                            <li>Teste o acesso com conta institucional</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Primeiro Acesso</h3>
+                        <p>No primeiro login, o sistema irá:</p>
+                        <ul>
+                            <li>Criar a estrutura de pastas no Google Drive</li>
+                            <li>Configurar permissões iniciais</li>
+                            <li>Carregar dados padrão (escolas, programas, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Principais Recursos</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-upload"></i>
+                    <h3>Upload Inteligente</h3>
+                    <p>Sistema de upload com validação automática, compressão e extração de EXIF</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Busca Avançada</h3>
+                    <p>Filtros múltiplos por escola, evento, data, tipo de arquivo e metadados</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-download"></i>
+                    <h3>Downloads em Lote</h3>
+                    <p>Geração de arquivos ZIP organizados por critérios personalizáveis</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Compliance LGPD</h3>
+                    <p>Sistema em conformidade com a Lei Geral de Proteção de Dados</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Design Responsivo</h3>
+                    <p>Interface otimizada para desktop, tablet e dispositivos móveis</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Relatórios</h3>
+                    <p>Estatísticas detalhadas de uso, armazenamento e atividades</p>
+                </div>
+            </div>
+            
+            <div class="demo-actions">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Acessar Sistema
+                </a>
+                <a href="README.md" class="btn btn-secondary">
+                    <i class="fas fa-book"></i> Documentação
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple demo functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if system is configured
+            fetch('js/config.js')
+                .then(response => response.text())
+                .then(text => {
+                    if (text.includes('seu-client-id-aqui') || text.includes('sua-api-key-aqui')) {
+                        document.querySelector('.warning').style.display = 'block';
+                        document.querySelector('.btn-primary').style.opacity = '0.6';
+                        document.querySelector('.btn-primary').onclick = function(e) {
+                            e.preventDefault();
+                            alert('Configure as credenciais do Google API antes de continuar!');
+                        };
+                    }
+                })
+                .catch(console.error);
+        });
+    </script>
+</body>
+</html>
